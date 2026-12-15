@@ -6,10 +6,10 @@
     <meta name="description" content="Nexora: Sistemas inteligentes de atención y captación de clientes para pequeños negocios. Automatiza respuestas, reservas, seguimiento de prospectos y más.">
     <title>Nexora | Sistemas Inteligentes de Atención y Captación de Clientes</title>
 
-    <!-- Google Fonts: Inter & Montserrat -->
+    <!-- Google Fonts: Inter & Plus Jakarta Sans (Identidad @nexora_minimal_n) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,27 +21,30 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        display: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     },
                     colors: {
+                        nexoraDark: '#0D111A',
+                        nexoraCyan: '#18E0FF',
+                        nexoraCobalt: '#3B7BFF',
                         carbon: {
-                            900: '#111827',
+                            900: '#0D111A',
                             800: '#1F2937',
                             700: '#374151',
                         },
                         indigoDeep: {
-                            50: '#EEF2FF',
-                            100: '#E0E7FF',
-                            500: '#4F46E5',
-                            600: '#4338CA',
-                            700: '#3730A3',
-                            800: '#312E81',
-                            900: '#1E1B4B',
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B7BFF',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#0D111A',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 4px 24px -2px rgba(17, 24, 39, 0.05)',
-                        'float': '0 20px 40px -10px rgba(30, 27, 75, 0.18)',
+                        'soft': '0 4px 24px -2px rgba(13, 17, 26, 0.05)',
+                        'float': '0 20px 40px -10px rgba(13, 17, 26, 0.22)',
                     }
                 }
             }
@@ -129,14 +132,24 @@
     <header class="glass-header fixed top-0 left-0 right-0 z-40 border-b border-gray-200/70 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-18 py-4">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
-                    <div class="w-9 h-9 rounded-xl bg-carbon-900 flex items-center justify-center text-white shadow-sm group-hover:bg-indigoDeep-700 transition-colors">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <!-- Brand Logo (@nexora_minimal_n) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Reemplaza por tu archivo logo-nexora.png si prefieres usar una imagen local:
+                         <img src="logo-nexora.png" alt="Nexora Logo" class="w-9 h-9 rounded-xl object-contain"> -->
+                    <div class="w-9 h-9 rounded-xl bg-nexoraDark flex items-center justify-center shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="nexoraGradHeader" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#18E0FF" />
+                                    <stop offset="100%" stop-color="#3B7BFF" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Monograma geométrico redondeado doble línea 'N' -->
+                            <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradHeader)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradHeader)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
                         </svg>
                     </div>
-                    <span class="font-display font-bold text-xl tracking-tight text-carbon-900">Nexora</span>
+                    <span class="font-display font-bold text-xl tracking-tight text-nexoraDark">Nexora</span>
                 </a>
 
                 <!-- Desktop Navigation -->
@@ -586,13 +599,21 @@
     <!-- ==================== MINIMALIST FOOTER ==================== -->
     <footer class="bg-white border-t border-gray-200/80 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-carbon-900 flex items-center justify-center text-white">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            <div class="flex items-center gap-2.5">
+                <!-- Reemplaza por tu archivo logo-nexora.png si prefieres usar una imagen local -->
+                <div class="w-8 h-8 rounded-lg bg-nexoraDark flex items-center justify-center shadow-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="nexoraGradFooter" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#18E0FF" />
+                                <stop offset="100%" stop-color="#3B7BFF" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
                     </svg>
                 </div>
-                <span class="font-display font-bold text-base text-carbon-900">Nexora</span>
+                <span class="font-display font-bold text-base text-nexoraDark">Nexora</span>
             </div>
 
             <p class="text-xs sm:text-sm text-gray-500 text-center">
@@ -612,11 +633,21 @@
         <!-- Chat Window -->
         <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[380px] max-w-[380px] bg-white rounded-2xl border border-gray-200 shadow-float overflow-hidden flex flex-col transition-all duration-300" style="max-height: 540px;">
             <!-- Chat Header -->
-            <div class="bg-carbon-900 text-white px-4 py-3.5 flex items-center justify-between">
+            <div class="bg-nexoraDark text-white px-4 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="relative w-9 h-9 rounded-xl bg-indigoDeep-600 flex items-center justify-center text-white font-display font-bold text-sm">
-                        N
-                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-carbon-900"></span>
+                    <!-- Avatar con monograma @nexora_minimal_n -->
+                    <div class="relative w-9 h-9 rounded-xl bg-white/5 ring-1 ring-white/15 flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="nexoraGradChat" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#18E0FF" />
+                                    <stop offset="100%" stop-color="#3B7BFF" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradChat)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradChat)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                        </svg>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-nexoraCyan border-2 border-nexoraDark"></span>
                     </div>
                     <div>
                         <h4 class="font-display font-bold text-sm leading-tight">Asistente Nexora</h4>
