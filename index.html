@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Nexora: Sistemas inteligentes de atención y captación de clientes para pequeños negocios. Automatiza respuestas, reservas, seguimiento de prospectos y más.">
+    <title>Nexora | Sistemas Inteligentes de Atención y Captación de Clientes</title>
+
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            700: '#374151',
+                        },
+                        indigoDeep: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            500: '#4F46E5',
+                            600: '#4338CA',
+                            700: '#3730A3',
+                            800: '#312E81',
+                            900: '#1E1B4B',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -2px rgba(17, 24, 39, 0.05)',
+                        'float': '0 20px 40px -10px rgba(30, 27, 75, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Cross-Browser Compatibility & Custom Minimalist Styles (Safari, Chrome, Firefox, Edge) -->
+    <style>
+        /* Modern CSS Reset & Cross-Browser Normalization */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #FAFAFA;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* Safari & Chrome Backdrop Blur Support */
+        .glass-header {
+            background-color: rgba(255, 255, 255, 0.85);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Safari Form Appearance Normalization */
+        input, select, textarea, button {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            font-family: inherit;
+        }
+
+        /* Custom Select Arrow for Safari/Firefox Consistency */
+        select.custom-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23374151'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.15rem;
+            padding-right: 2.75rem;
+        }
+
+        /* Subtle Dot Grid Background */
+        .bg-dot-pattern {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Chatbot Scrollbar Styling */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        /* Typing Indicator Animation */
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .typing-dot {
+            animation: pulseDot 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigoDeep-600 selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="glass-header fixed top-0 left-0 right-0 z-40 border-b border-gray-200/70 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-4">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-carbon-900 flex items-center justify-center text-white shadow-sm group-hover:bg-indigoDeep-700 transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight text-carbon-900">Nexora</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                    <a href="#soluciones" class="hover:text-carbon-900 transition-colors">Soluciones</a>
+                    <a href="#sectores" class="hover:text-carbon-900 transition-colors">Sectores</a>
+                    <a href="#como-funciona" class="hover:text-carbon-900 transition-colors">Cómo funciona</a>
+                </nav>
+
+                <!-- Action CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#cotizar" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-carbon-900 hover:bg-indigoDeep-700 transition-all duration-200 shadow-sm">
+                        Cotizar ahora
+                    </a>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-gray-600 hover:text-carbon-900 hover:bg-gray-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#soluciones" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-carbon-900">Soluciones</a>
+            <a href="#sectores" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-carbon-900">Sectores</a>
+            <a href="#como-funciona" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-carbon-900">Cómo funciona</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-white border-b border-gray-100">
+        <!-- Subtle Decorative Pattern -->
+        <div class="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none"></div>
+        <div class="absolute top-20 right-1/4 w-96 h-96 bg-indigoDeep-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Minimalist Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigoDeep-50 border border-indigoDeep-100 text-indigoDeep-700 text-xs sm:text-sm font-medium mb-7">
+                <span class="w-2 h-2 rounded-full bg-indigoDeep-600 animate-pulse"></span>
+                Automatización inteligente para pequeños negocios
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-carbon-900 leading-[1.12] max-w-4xl mx-auto">
+                Atiende y convierte más clientes <span class="text-indigoDeep-700">sin perder el toque humano.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-normal">
+                Implementamos sistemas a la medida que responden preguntas frecuentes, agendan citas, hacen seguimiento a prospectos y generan reportes automáticos las 24 horas.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cotizar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold text-white bg-carbon-900 hover:bg-indigoDeep-700 transition-all duration-200 shadow-soft">
+                    Solicitar sistema a medida
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <button type="button" onclick="openChatWithPrompt('Hola, me gustaría probar una demostración de cómo funciona Nexora.')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold text-carbon-900 bg-white border border-gray-300 hover:border-carbon-900 hover:bg-gray-50 transition-all duration-200">
+                    <svg class="w-5 h-5 text-indigoDeep-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                    Probar asistente en vivo
+                </button>
+            </div>
+
+            <!-- Key Value Metrics Strip -->
+            <div class="mt-16 pt-10 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                <div>
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-carbon-900">&lt; 5 seg</p>
+                    <p class="text-sm text-gray-500 mt-1">Tiempo promedio de primera respuesta</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-carbon-900">+40%</p>
+                    <p class="text-sm text-gray-500 mt-1">Aumento en citas y cotizaciones cerradas</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-carbon-900">24/7</p>
+                    <p class="text-sm text-gray-500 mt-1">Captación activa incluso fuera de horario</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOLUCIONES / SERVICIOS ==================== -->
+    <section id="soluciones" class="py-20 sm:py-28 bg-[#FAFAFA]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-700">Soluciones Integrales</span>
+                <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-carbon-900 tracking-tight">
+                    Todo lo que tu negocio necesita para no perder ni un solo cliente.
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-gray-600">
+                    Conectamos tus canales de contacto con flujos inteligentes que trabajan en segundo plano mientras tú te enfocas en operar.
+                </p>
+            </div>
+
+            <!-- 6 Service Cards Grid -->
+            <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Respuestas Automáticas a FAQ</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        Resuelve al instante dudas sobre horarios, precios, ubicación y servicios en WhatsApp, web e Instagram con un tono natural y empático.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Seguimiento de Prospectos</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        CRM automatizado que registra cada interesado, envía mensajes de seguimiento oportunos y alerta a tu equipo cuando un cliente está listo para comprar.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Contenido para Redes Sociales</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        Generación y programación constante de publicaciones atractivas diseñadas para posicionar tu marca local y atraer prospectos calificados.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Formularios de Cotización</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        Formularios interactivos que califican las necesidades del cliente, calculan estimados preliminares y envían propuestas profesionales en segundos.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Reservas y Recordatorios</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        Agenda sincronizada con tu calendario y recordatorios automáticos por mensaje para reducir hasta en un 70% las inasistencias o citas olvidadas.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-soft hover:border-indigoDeep-200 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigoDeep-50 text-indigoDeep-700 flex items-center justify-center mb-5 group-hover:bg-indigoDeep-700 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Reportes Automáticos</h3>
+                    <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                        Recibe cada semana un resumen claro con prospectos nuevos, citas agendadas, servicios más solicitados y retorno de inversión sin hojas de cálculo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTORES / CLIENTES IDEALES ==================== -->
+    <section id="sectores" class="py-20 sm:py-28 bg-white border-y border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-700">Adaptado a tu industria</span>
+                <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-carbon-900 tracking-tight">
+                    Diseñado para negocios que viven de la confianza y la rapidez.
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-gray-600">
+                    Configuramos el lenguaje, las preguntas y los flujos de acuerdo con las necesidades reales de tu sector.
+                </p>
+            </div>
+
+            <!-- 6 Industry Cards -->
+            <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Dentistas -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigoDeep-100 text-indigoDeep-800">Salud y Clínicas</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Dentistas y Consultorios</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Agendamiento de valoraciones, confirmación automática de citas de limpieza o tratamiento y envío de indicaciones previas al paciente.
+                    </p>
+                </div>
+
+                <!-- Inmobiliarias -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-200/80 text-carbon-800">Bienes Raíces</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Inmobiliarias y Asesores</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Calificación instantánea de presupuesto y zona de interés, envío de fichas técnicas y programación de visitas a propiedades sin demoras.
+                    </p>
+                </div>
+
+                <!-- Escuelas -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigoDeep-100 text-indigoDeep-800">Educación</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Escuelas y Academias</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Atención a padres de familia y alumnos sobre colegiaturas, horarios, planes de estudio y seguimiento continuo hasta completar la inscripción.
+                    </p>
+                </div>
+
+                <!-- Talleres -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-200/80 text-carbon-800">Automotriz</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Talleres Mecánicos</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Cotización rápida por modelo y servicio, recepción programada de vehículos y recordatorios automáticos para próximos mantenimientos.
+                    </p>
+                </div>
+
+                <!-- Estéticas -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigoDeep-100 text-indigoDeep-800">Belleza y Bienestar</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Estéticas, Barberías y Spas</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Reservas 24/7 desde redes sociales, promociones recurrentes para clientes frecuentes y reducción de espacios vacíos por cancelaciones.
+                    </p>
+                </div>
+
+                <!-- Pequeños Comercios -->
+                <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-gray-200/70 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-200/80 text-carbon-800">Retail Local</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Pequeños Comercios</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Catálogos rápidos, disponibilidad de productos, pedidos por formulario inteligente y fidelización automatizada de compradores locales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CÓMO FUNCIONA ==================== -->
+    <section id="como-funciona" class="py-20 sm:py-24 bg-[#FAFAFA]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-700">Proceso Simple</span>
+                <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-carbon-900 tracking-tight">
+                    De la idea a tu sistema operando en días, no meses.
+                </h2>
+            </div>
+
+            <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative bg-white p-7 rounded-2xl border border-gray-200/80 shadow-soft">
+                    <div class="w-10 h-10 rounded-full bg-carbon-900 text-white font-display font-bold text-sm flex items-center justify-center mb-5">01</div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Diagnóstico de tu negocio</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Analizamos tus preguntas más frecuentes, tus servicios clave y cómo llegan hoy tus clientes para diseñar el flujo ideal.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white p-7 rounded-2xl border border-gray-200/80 shadow-soft">
+                    <div class="w-10 h-10 rounded-full bg-indigoDeep-700 text-white font-display font-bold text-sm flex items-center justify-center mb-5">02</div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Configuración a medida</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Construimos y conectamos tu asistente, formularios, calendario de reservas y tablero de reportes sin complicarte con aspectos técnicos.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white p-7 rounded-2xl border border-gray-200/80 shadow-soft">
+                    <div class="w-10 h-10 rounded-full bg-carbon-900 text-white font-display font-bold text-sm flex items-center justify-center mb-5">03</div>
+                    <h3 class="font-display font-bold text-lg text-carbon-900">Activación y mejora continua</h3>
+                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                        Lanzamos tu sistema, capacitamos a tu equipo en 30 minutos y optimizamos resultados con reportes claros cada semana.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COTIZACIÓN / CONTACTO ==================== -->
+    <section id="cotizar" class="py-20 sm:py-28 bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-carbon-900 rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-float">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Column: Persuasive Copy -->
+                    <div class="lg:col-span-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigoDeep-800/80 text-indigoDeep-100 text-xs font-semibold tracking-wide uppercase">
+                            Cotización Personalizada
+                        </span>
+                        <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl tracking-tight leading-tight">
+                            Da el siguiente paso para automatizar tu captación.
+                        </h2>
+                        <p class="mt-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Cuéntanos qué tipo de negocio tienes y qué herramientas te gustaría implementar. Te enviaremos una propuesta clara y sin compromisos en menos de 24 horas.
+                        </p>
+
+                        <ul class="mt-8 space-y-3.5 text-sm text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigoDeep-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Implementación llave en mano
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigoDeep-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Planes flexibles para pequeños negocios
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigoDeep-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Soporte cercano y acompañamiento real
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Column: Interactive Quote Form -->
+                    <div class="lg:col-span-7 bg-white text-carbon-900 rounded-2xl p-6 sm:p-8 shadow-lg">
+                        <form id="quote-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Tu nombre *</label>
+                                    <input type="text" id="client-name" name="name" required placeholder="Ej. Laura Méndez"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
+                                </div>
+                                <div>
+                                    <label for="business-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Nombre del negocio *</label>
+                                    <input type="text" id="business-name" name="business" required placeholder="Ej. Clínica Dental Sonrisa"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-contact" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">WhatsApp o Correo *</label>
+                                    <input type="text" id="client-contact" name="contact" required placeholder="Ej. +52 461 123 4567"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
+                                </div>
+                                <div>
+                                    <label for="business-type" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Sector de tu negocio *</label>
+                                    <select id="business-type" name="sector" required
+                                        class="custom-select w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm text-carbon-900 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
+                                        <option value="" disabled selected>Selecciona un sector...</option>
+                                        <option value="Dentista / Clínica">Dentista / Clínica</option>
+                                        <option value="Inmobiliaria">Inmobiliaria / Bienes Raíces</option>
+                                        <option value="Escuela / Academia">Escuela / Academia</option>
+                                        <option value="Taller Mecánico">Taller Mecánico</option>
+                                        <option value="Estética / Spa / Barbería">Estética / Spa / Barbería</option>
+                                        <option value="Pequeño Comercio">Pequeño Comercio</option>
+                                        <option value="Otro sector">Otro sector</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Services Selection Pills -->
+                            <div>
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-2">¿Qué sistemas te interesan?</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Respuestas automáticas FAQ" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Respuestas automáticas FAQ</span>
+                                    </label>
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Seguimiento de prospectos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Seguimiento de prospectos</span>
+                                    </label>
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Contenido para redes" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Contenido para redes</span>
+                                    </label>
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Formularios de cotización" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Formularios de cotización</span>
+                                    </label>
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Reservas y recordatorios" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Reservas y recordatorios</span>
+                                    </label>
+                                    <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
+                                        <input type="checkbox" name="services" value="Reportes automáticos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <span class="text-gray-700 font-medium text-xs sm:text-sm">Reportes automáticos</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl text-sm sm:text-base font-semibold text-white bg-indigoDeep-700 hover:bg-indigoDeep-800 transition-all duration-200 shadow-sm flex items-center justify-center gap-2">
+                                Recibir mi cotización personalizada
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Visual Confirmation Box (Hidden by default) -->
+                        <div id="quote-confirmation" class="hidden text-center py-8 px-4">
+                            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-carbon-900">¡Solicitud recibida con éxito!</h3>
+                            <p id="confirmation-details" class="mt-2 text-sm text-gray-600 leading-relaxed max-w-md mx-auto"></p>
+                            <button type="button" id="reset-quote-btn" class="mt-6 inline-flex items-center px-5 py-2.5 rounded-full text-xs font-semibold text-indigoDeep-700 bg-indigoDeep-50 hover:bg-indigoDeep-100 transition-colors">
+                                Enviar otra cotización
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINIMALIST FOOTER ==================== -->
+    <footer class="bg-white border-t border-gray-200/80 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-carbon-900 flex items-center justify-center text-white">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-base text-carbon-900">Nexora</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-500 text-center">
+                &copy; <span id="current-year">2026</span> Nexora. Todos los derechos reservados. Sistemas inteligentes de atención y captación de clientes.
+            </p>
+
+            <div class="flex items-center gap-5 text-xs sm:text-sm text-gray-500">
+                <a href="#soluciones" class="hover:text-carbon-900 transition-colors">Soluciones</a>
+                <a href="#sectores" class="hover:text-carbon-900 transition-colors">Sectores</a>
+                <a href="#cotizar" class="hover:text-carbon-900 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTEGRATED INTERACTIVE CHATBOT WIDGET ==================== -->
+    <div id="nexora-chatbot-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[380px] max-w-[380px] bg-white rounded-2xl border border-gray-200 shadow-float overflow-hidden flex flex-col transition-all duration-300" style="max-height: 540px;">
+            <!-- Chat Header -->
+            <div class="bg-carbon-900 text-white px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-9 h-9 rounded-xl bg-indigoDeep-600 flex items-center justify-center text-white font-display font-bold text-sm">
+                        N
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-carbon-900"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-sm leading-tight">Asistente Nexora</h4>
+                        <p class="text-[11px] text-gray-300">Demo interactiva en línea</p>
+                    </div>
+                </div>
+                <button id="close-chat-btn" type="button" aria-label="Cerrar chat" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chat-messages" class="chat-scroll p-4 space-y-3.5 overflow-y-auto bg-[#FAFAFA] flex-1" style="height: 310px;">
+                <!-- Initial greeting injected via JS -->
+            </div>
+
+            <!-- Quick Reply Pills -->
+            <div id="quick-replies" class="px-3.5 py-2.5 bg-white border-t border-gray-100 flex flex-wrap gap-1.5">
+                <button type="button" data-query="Ver servicios" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Ver servicios
+                </button>
+                <button type="button" data-query="Precios y cotización" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Precios y cotización
+                </button>
+                <button type="button" data-query="Agendar demo" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Agendar demo
+                </button>
+                <button type="button" data-query="Casos de uso por negocio" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Casos de uso por negocio
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" class="p-3 bg-white border-t border-gray-200/80 flex items-center gap-2">
+                <input type="text" id="chat-input" autocomplete="off" placeholder="Escribe tu pregunta (ej. dentistas, citas...)"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 text-sm text-carbon-900 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigoDeep-500 transition-all">
+                <button type="submit" aria-label="Enviar mensaje" class="p-2.5 rounded-xl bg-carbon-900 text-white hover:bg-indigoDeep-700 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Chat Trigger Button -->
+        <button id="chat-toggle-btn" type="button" aria-label="Abrir asistente virtual Nexora"
+            class="group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-carbon-900 hover:bg-indigoDeep-700 text-white shadow-float transition-all duration-300">
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide pl-1">¿Dudas? Prueba Nexora</span>
+            <div class="w-6 h-6 flex items-center justify-center">
+                <svg id="chat-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <svg id="chat-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        </button>
+    </div>
+
+    <!-- ==================== INTERACTIVITY SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Set Current Year in Footer
+            var yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Mobile Menu Toggle
+            var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            var mobileMenu = document.getElementById('mobile-menu');
+            var mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. Smart Quote Form Handling (No alert(), smooth UI feedback)
+            var quoteForm = document.getElementById('quote-form');
+            var quoteConfirmation = document.getElementById('quote-confirmation');
+            var confirmationDetails = document.getElementById('confirmation-details');
+            var resetQuoteBtn = document.getElementById('reset-quote-btn');
+
+            if (quoteForm) {
+                quoteForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    var name = document.getElementById('client-name').value.trim();
+                    var business = document.getElementById('business-name').value.trim();
+                    var contact = document.getElementById('client-contact').value.trim();
+                    var sector = document.getElementById('business-type').value;
+
+                    var checkedServices = [];
+                    var checkboxes = quoteForm.querySelectorAll('input[name="services"]:checked');
+                    checkboxes.forEach(function (cb) {
+                        checkedServices.push(cb.value);
+                    });
+
+                    var servicesSummary = checkedServices.length > 0
+                        ? ' para los módulos de ' + checkedServices.join(', ')
+                        : '';
+
+                    confirmationDetails.textContent = 'Gracias, ' + name + '. Hemos registrado la solicitud para "' + business + '" (' + sector + ')' + servicesSummary + '. Un especialista de Nexora te contactará vía ' + contact + ' en breve.';
+
+                    quoteForm.classList.add('hidden');
+                    quoteConfirmation.classList.remove('hidden');
+                });
+            }
+
+            if (resetQuoteBtn) {
+                resetQuoteBtn.addEventListener('click', function () {
+                    quoteForm.reset();
+                    quoteConfirmation.classList.add('hidden');
+                    quoteForm.classList.remove('hidden');
+                });
+            }
+
+            // 4. Interactive Chatbot Logic
+            var chatWindow = document.getElementById('chat-window');
+            var chatToggleBtn = document.getElementById('chat-toggle-btn');
+            var closeChatBtn = document.getElementById('close-chat-btn');
+            var chatIconOpen = document.getElementById('chat-icon-open');
+            var chatIconClose = document.getElementById('chat-icon-close');
+            var chatMessages = document.getElementById('chat-messages');
+            var chatForm = document.getElementById('chat-form');
+            var chatInput = document.getElementById('chat-input');
+            var quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
+
+            var isChatInitialized = false;
+
+            function toggleChat(forceOpen) {
+                var isHidden = chatWindow.classList.contains('hidden');
+                var shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+
+                if (shouldOpen) {
+                    chatWindow.classList.remove('hidden');
+                    chatIconOpen.classList.add('hidden');
+                    chatIconClose.classList.remove('hidden');
+                    if (!isChatInitialized) {
+                        initWelcomeMessage();
+                        isChatInitialized = true;
+                    }
+                    setTimeout(function () {
+                        chatInput.focus();
+                    }, 150);
+                } else {
+                    chatWindow.classList.add('hidden');
+                    chatIconOpen.classList.remove('hidden');
+                    chatIconClose.classList.add('hidden');
+                }
+            }
+
+            // Expose helper for Hero CTA button
+            window.openChatWithPrompt = function (promptText) {
+                toggleChat(true);
+                if (promptText) {
+                    setTimeout(function () {
+                        handleUserMessage(promptText);
+                    }, 300);
+                }
+            };
+
+            chatToggleBtn.addEventListener('click', function () {
+                toggleChat();
+            });
+
+            closeChatBtn.addEventListener('click', function () {
+                toggleChat(false);
+            });
+
+            function appendMessage(text, sender) {
+                var wrapper = document.createElement('div');
+                wrapper.className = sender === 'user'
+                    ? 'flex justify-end'
+                    : 'flex justify-start';
+
+                var bubble = document.createElement('div');
+                bubble.className = sender === 'user'
+                    ? 'max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-carbon-900 text-white text-xs sm:text-sm leading-relaxed shadow-sm'
+                    : 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-gray-200/80 text-carbon-800 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line';
+
+                bubble.textContent = text;
+                wrapper.appendChild(bubble);
+                chatMessages.appendChild(wrapper);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                var wrapper = document.createElement('div');
+                wrapper.id = 'typing-indicator';
+                wrapper.className = 'flex justify-start';
+
+                var bubble = document.createElement('div');
+                bubble.className = 'px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-gray-200/80 flex items-center gap-1.5 shadow-sm';
+                bubble.innerHTML = '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigoDeep-600"></span>' +
+                                   '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigoDeep-600"></span>' +
+                                   '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigoDeep-600"></span>';
+
+                wrapper.appendChild(bubble);
+                chatMessages.appendChild(wrapper);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function removeTypingIndicator() {
+                var indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+            }
+
+            function initWelcomeMessage() {
+                appendMessage(
+                    '¡Hola! Soy el asistente virtual de Nexora 👋\n\nAsí es como podemos atender a tus clientes 24/7. Elige una opción rápida o escríbeme sobre tu negocio:',
+                    'bot'
+                );
+            }
+
+            // Intelligent Keyword Response Engine
+            function generateBotResponse(rawInput) {
+                var msg = rawInput.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+                if (msg.includes('servicio') || msg.includes('solucion') || msg.includes('hacen') || msg.includes('ofrecen')) {
+                    return 'En Nexora implementamos 6 sistemas clave:\n• Respuestas automáticas a FAQ\n• Seguimiento inteligente de prospectos\n• Contenido para redes sociales\n• Formularios de cotización\n• Reservas y recordatorios de citas\n• Reportes automáticos semanales\n\n¿Cuál te gustaría aplicar primero en tu negocio?';
+                }
+
+                if (msg.includes('precio') || msg.includes('costo') || msg.includes('cotiz') || msg.includes('plan') || msg.includes('cuanto')) {
+                    return 'Nuestros sistemas se adaptan al tamaño de tu negocio (desde módulos individuales hasta soluciones completas).\n\nPuedes llenar el formulario en la sección "Cotizar ahora" de esta página y recibirás una propuesta exacta en menos de 24 horas.';
+                }
+
+                if (msg.includes('demo') || msg.includes('agendar') || msg.includes('cita') || msg.includes('reserva') || msg.includes('recordatorio')) {
+                    return '¡Excelente! Nuestro sistema de reservas sincroniza tu calendario y envía recordatorios automáticos por WhatsApp para evitar inasistencias.\n\nSi quieres agendar una demo personalizada de 15 minutos, déjanos tus datos en el formulario de abajo o dime qué sector tienes.';
+                }
+
+                if (msg.includes('dentist') || msg.includes('clinic') || msg.includes('doctor') || msg.includes('medic')) {
+                    return 'Para dentistas y clínicas: automatizamos el agendamiento de valoraciones, confirmamos citas 24h antes y respondemos dudas de tratamientos y ubicaciones sin saturar recepción.';
+                }
+
+                if (msg.includes('inmobiliaria') || msg.includes('casa') || msg.includes('propiedad') || msg.includes('bienes')) {
+                    return 'Para inmobiliarias: filtramos prospectos por presupuesto y zona, enviamos fichas de propiedades al instante y agendamos visitas directamente en la agenda del asesor.';
+                }
+
+                if (msg.includes('escuela') || msg.includes('academia') || msg.includes('curso') || msg.includes('colegio')) {
+                    return 'Para escuelas y academias: respondemos dudas sobre inscripciones, costos y horarios al instante, dando seguimiento automático a padres y alumnos interesados.';
+                }
+
+                if (msg.includes('taller') || msg.includes('mecanico') || msg.includes('auto') || msg.includes('coche')) {
+                    return 'Para talleres mecánicos: generamos cotizaciones rápidas por servicio, coordinamos horarios de recepción y enviamos recordatorios de afinación o mantenimiento.';
+                }
+
+                if (msg.includes('estetica') || msg.includes('spa') || msg.includes('barber') || msg.includes('salon') || msg.includes('belleza')) {
+                    return 'Para estéticas y spas: permitimos reservar citas 24/7 desde Instagram o WhatsApp, enviamos recordatorios automáticos y reactivamos clientes frecuentes con promociones.';
+                }
+
+                if (msg.includes('caso') || msg.includes('negocio') || msg.includes('sector') || msg.includes('comercio') || msg.includes('tienda')) {
+                    return 'Trabajamos especialmente con:\n1. Dentistas y clínicas\n2. Inmobiliarias\n3. Escuelas y academias\n4. Talleres mecánicos\n5. Estéticas y spas\n6. Pequeños comercios locales\n\nEscríbeme el nombre de tu giro (ej. "dentista" o "taller") y te cuento cómo lo automatizamos.';
+                }
+
+                if (msg.includes('redes') || msg.includes('contenido') || msg.includes('instagram') || msg.includes('facebook') || msg.includes('whatsapp')) {
+                    return 'Conectamos tus mensajes de WhatsApp, Instagram y web en un solo flujo, además de ayudarte a crear y programar contenido constante para atraer nuevos clientes locales.';
+                }
+
+                if (msg.includes('hola') || msg.includes('buenos') || msg.includes('buenas')) {
+                    return '¡Hola! Qué gusto saludarte. Cuéntame, ¿qué tipo de negocio tienes y qué proceso te gustaría automatizar hoy?';
+                }
+
+                return '¡Entendido! En Nexora podemos adaptar ese flujo exactamente a las necesidades de tu negocio.\n\nTe invito a completar el breve formulario en la sección "Cotizar ahora" para prepararte una demostración personalizada, o pregúntame por algún sector específico (ej. dentistas, inmobiliarias, talleres).';
+            }
+
+            function handleUserMessage(text) {
+                var cleanText = text.trim();
+                if (!cleanText) return;
+
+                appendMessage(cleanText, 'user');
+                showTypingIndicator();
+
+                var delay = Math.min(900, Math.max(450, cleanText.length * 18));
+                setTimeout(function () {
+                    removeTypingIndicator();
+                    var reply = generateBotResponse(cleanText);
+                    appendMessage(reply, 'bot');
+                }, delay);
+            }
+
+            chatForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var text = chatInput.value;
+                chatInput.value = '';
+                handleUserMessage(text);
+            });
+
+            quickReplyBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var query = btn.getAttribute('data-query');
+                    handleUserMessage(query);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
