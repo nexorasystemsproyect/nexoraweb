@@ -820,14 +820,12 @@
 
                     setFormLoadingState(true);
 
-                    // Si aún no has puesto tu Access Key real, muestra vista previa funcional sin dar error de API
-                    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === '44a4d5be-a646-4e34-a7f2-837e894d52d6') {
-                        setTimeout(function () {
-                            setFormLoadingState(false);
-                            confirmationDetails.textContent = 'Gracias, ' + name + '. Hemos registrado la solicitud para "' + business + '" (' + sector + ')' + servicesSummary + '. Un especialista de Nexora te contactará vía ' + contact + ' en breve.';
-                            quoteForm.classList.add('hidden');
-                            quoteConfirmation.classList.remove('hidden');
-                        }, 600);
+                    if (!WEB3FORMS_ACCESS_KEY) {
+                        setFormLoadingState(false);
+                        if (quoteError && quoteErrorText) {
+                            quoteErrorText.textContent = 'Falta configurar la Access Key de Web3Forms para enviar el formulario.';
+                            quoteError.classList.remove('hidden');
+                        }
                         return;
                     }
 
