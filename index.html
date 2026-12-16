@@ -679,6 +679,88 @@
                     </div>
                 </div>
                 <button id="close-chat-btn" type="button" aria-label="Cerrar chat" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chat-messages" class="chat-scroll p-4 space-y-3.5 overflow-y-auto bg-[#FAFAFA] flex-1" style="height: 310px;">
+                <!-- Initial greeting injected via JS -->
+            </div>
+
+            <!-- Quick Reply Pills -->
+            <div id="quick-replies" class="px-3.5 py-2.5 bg-white border-t border-gray-100 flex flex-wrap gap-1.5">
+                <button type="button" data-query="Ver servicios" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Ver servicios
+                </button>
+                <button type="button" data-query="Precios y cotización" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Precios y cotización
+                </button>
+                <button type="button" data-query="Agendar demo" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Agendar demo
+                </button>
+                <button type="button" data-query="Casos de uso por negocio" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
+                    Casos de uso por negocio
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" class="p-3 bg-white border-t border-gray-200/80 flex items-center gap-2">
+                <input type="text" id="chat-input" autocomplete="off" placeholder="Escribe tu pregunta (ej. dentistas, citas...)"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 text-sm text-carbon-900 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigoDeep-500 transition-all">
+                <button type="submit" aria-label="Enviar mensaje" class="p-2.5 rounded-xl bg-carbon-900 text-white hover:bg-indigoDeep-700 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Chat Trigger Button -->
+        <button id="chat-toggle-btn" type="button" aria-label="Abrir asistente virtual Nexora"
+            class="group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-carbon-900 hover:bg-indigoDeep-700 text-white shadow-float transition-all duration-300">
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide pl-1">¿Dudas? Prueba Nexora</span>
+            <div class="w-6 h-6 flex items-center justify-center">
+                <svg id="chat-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <svg id="chat-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        </button>
+    </div>
+
+    <!-- ==================== INTERACTIVITY SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Set Current Year in Footer
+            var yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Mobile Menu Toggle
+            var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            var mobileMenu = document.getElementById('mobile-menu');
+            var mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
             // 3. Smart Quote Form Handling with Web3Forms Integration
             // =========================================================================
             // INSTRUCCIÓN PARA ACTIVAR EL ENVÍO REAL A TU CORREO:
