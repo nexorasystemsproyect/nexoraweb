@@ -6,10 +6,10 @@
     <meta name="description" content="Nexora: Sistemas inteligentes de atención y captación de clientes para pequeños negocios. Automatiza respuestas, reservas, seguimiento de prospectos y más.">
     <title>Nexora | Sistemas Inteligentes de Atención y Captación de Clientes</title>
 
-    <!-- Google Fonts: Inter & Plus Jakarta Sans (Identidad @nexora_minimal_n) -->
+    <!-- Google Fonts: Inter, Montserrat & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,30 +21,31 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        brand: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     },
                     colors: {
-                        nexoraDark: '#0D111A',
-                        nexoraCyan: '#18E0FF',
-                        nexoraCobalt: '#3B7BFF',
                         carbon: {
-                            900: '#0D111A',
+                            950: '#0D111A',
+                            900: '#111827',
                             800: '#1F2937',
                             700: '#374151',
                         },
+                        nexoraCyan: '#18E0FF',
+                        nexoraCobalt: '#3B7BFF',
                         indigoDeep: {
-                            50: '#EFF6FF',
-                            100: '#DBEAFE',
-                            500: '#3B7BFF',
-                            600: '#2563EB',
-                            700: '#1D4ED8',
-                            800: '#1E40AF',
-                            900: '#0D111A',
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            500: '#4F46E5',
+                            600: '#4338CA',
+                            700: '#3730A3',
+                            800: '#312E81',
+                            900: '#1E1B4B',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 4px 24px -2px rgba(13, 17, 26, 0.05)',
-                        'float': '0 20px 40px -10px rgba(13, 17, 26, 0.22)',
+                        'soft': '0 4px 24px -2px rgba(17, 24, 39, 0.05)',
+                        'float': '0 20px 40px -10px rgba(30, 27, 75, 0.18)',
                     }
                 }
             }
@@ -132,24 +133,24 @@
     <header class="glass-header fixed top-0 left-0 right-0 z-40 border-b border-gray-200/70 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-18 py-4">
-                <!-- Brand Logo (@nexora_minimal_n) -->
-                <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                    <!-- Reemplaza por tu archivo logo-nexora.png si prefieres usar una imagen local:
-                         <img src="logo-nexora.png" alt="Nexora Logo" class="w-9 h-9 rounded-xl object-contain"> -->
-                    <div class="w-9 h-9 rounded-xl bg-nexoraDark flex items-center justify-center shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform duration-200">
-                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Brand Logo (@nexora_minimal_n Monogram + NEXORA SYSTEMS) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none" aria-label="Nexora Systems Inicio">
+                    <div class="w-10 h-10 rounded-xl bg-[#0D111A] border border-white/10 flex items-center justify-center shadow-sm group-hover:scale-[1.03] transition-transform duration-200 shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <defs>
-                                <linearGradient id="nexoraGradHeader" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#18E0FF" />
-                                    <stop offset="100%" stop-color="#3B7BFF" />
+                                <linearGradient id="nexora-grad-header" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#18E0FF"/>
+                                    <stop offset="100%" stop-color="#3B7BFF"/>
                                 </linearGradient>
                             </defs>
-                            <!-- Monograma geométrico redondeado doble línea 'N' -->
-                            <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradHeader)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradHeader)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                            <!-- Geometric Continuous Rounded N Monogram -->
+                            <path d="M9.5 27.5V10.8C9.5 9.1 11.6 8.3 12.7 9.6L23.3 26.4C24.4 27.7 26.5 26.9 26.5 25.2V8.5" stroke="url(#nexora-grad-header)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <span class="font-display font-bold text-xl tracking-tight text-nexoraDark">Nexora</span>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-brand font-extrabold text-[19px] tracking-[0.06em] text-[#0D111A]">NEXORA</span>
+                        <span class="font-brand font-semibold text-[9.5px] tracking-[0.26em] text-gray-500 mt-1">SYSTEMS</span>
+                    </div>
                 </a>
 
                 <!-- Desktop Navigation -->
@@ -503,15 +504,18 @@
                     <!-- Right Column: Interactive Quote Form -->
                     <div class="lg:col-span-7 bg-white text-carbon-900 rounded-2xl p-6 sm:p-8 shadow-lg">
                         <form id="quote-form" class="space-y-5">
+                            <!-- Campo oculto anti-spam (Honeypot de Web3Forms) -->
+                            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Tu nombre *</label>
-                                    <input type="text" id="client-name" name="name" required placeholder="Ej. Laura Méndez"
+                                    <input type="text" id="client-name" name="Nombre" required placeholder="Ej. Laura Méndez"
                                         class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
                                 </div>
                                 <div>
                                     <label for="business-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Nombre del negocio *</label>
-                                    <input type="text" id="business-name" name="business" required placeholder="Ej. Clínica Dental Sonrisa"
+                                    <input type="text" id="business-name" name="Negocio" required placeholder="Ej. Clínica Dental Sonrisa"
                                         class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
                                 </div>
                             </div>
@@ -519,12 +523,12 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="client-contact" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">WhatsApp o Correo *</label>
-                                    <input type="text" id="client-contact" name="contact" required placeholder="Ej. +52 461 123 4567"
+                                    <input type="text" id="client-contact" name="WhatsApp_o_Correo" required placeholder="Ej. +52 461 123 4567"
                                         class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
                                 </div>
                                 <div>
                                     <label for="business-type" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Sector de tu negocio *</label>
-                                    <select id="business-type" name="sector" required
+                                    <select id="business-type" name="Giro_Comercial" required
                                         class="custom-select w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm text-carbon-900 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all">
                                         <option value="" disabled selected>Selecciona un sector...</option>
                                         <option value="Dentista / Clínica">Dentista / Clínica</option>
@@ -543,36 +547,55 @@
                                 <span class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-2">¿Qué sistemas te interesan?</span>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Respuestas automáticas FAQ" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Respuestas automáticas FAQ" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Respuestas automáticas FAQ</span>
                                     </label>
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Seguimiento de prospectos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Seguimiento de prospectos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Seguimiento de prospectos</span>
                                     </label>
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Contenido para redes" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Contenido para redes" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Contenido para redes</span>
                                     </label>
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Formularios de cotización" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Formularios de cotización" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Formularios de cotización</span>
                                     </label>
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Reservas y recordatorios" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Reservas y recordatorios" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Reservas y recordatorios</span>
                                     </label>
                                     <label class="service-checkbox flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 hover:border-indigoDeep-300 cursor-pointer transition-colors select-none">
-                                        <input type="checkbox" name="services" value="Reportes automáticos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
+                                        <input type="checkbox" name="Sistema_Interes" value="Reportes automáticos" class="w-4 h-4 rounded border-gray-300 text-indigoDeep-600 focus:ring-indigoDeep-500 accent-[#4338CA]" style="-webkit-appearance: checkbox; appearance: checkbox;">
                                         <span class="text-gray-700 font-medium text-xs sm:text-sm">Reportes automáticos</span>
                                     </label>
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl text-sm sm:text-base font-semibold text-white bg-indigoDeep-700 hover:bg-indigoDeep-800 transition-all duration-200 shadow-sm flex items-center justify-center gap-2">
-                                Recibir mi cotización personalizada
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- Optional Details Field -->
+                            <div>
+                                <label for="client-message" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Detalles adicionales (opcional)</label>
+                                <textarea id="client-message" name="Mensaje" rows="2" placeholder="Cuéntanos brevemente cuántos mensajes o citas recibes al día..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-indigoDeep-600 focus:ring-2 focus:ring-indigoDeep-100 transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- Error Message Banner (Hidden by default) -->
+                            <div id="quote-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span id="quote-error-text">Ocurrió un problema al enviar tu solicitud. Por favor, intenta de nuevo.</span>
+                            </div>
+
+                            <button type="submit" id="quote-submit-btn" class="w-full py-3.5 px-6 rounded-xl text-sm sm:text-base font-semibold text-white bg-indigoDeep-700 hover:bg-indigoDeep-800 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-sm flex items-center justify-center gap-2">
+                                <span id="quote-submit-text">Recibir mi cotización personalizada</span>
+                                <svg id="quote-submit-arrow" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                                <svg id="quote-submit-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </button>
                         </form>
@@ -599,25 +622,27 @@
     <!-- ==================== MINIMALIST FOOTER ==================== -->
     <footer class="bg-white border-t border-gray-200/80 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <!-- Reemplaza por tu archivo logo-nexora.png si prefieres usar una imagen local -->
-                <div class="w-8 h-8 rounded-lg bg-nexoraDark flex items-center justify-center shadow-sm">
-                    <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Nexora Systems">
+                <div class="w-8 h-8 rounded-lg bg-[#0D111A] border border-white/10 flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
-                            <linearGradient id="nexoraGradFooter" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#18E0FF" />
-                                <stop offset="100%" stop-color="#3B7BFF" />
+                            <linearGradient id="nexora-grad-footer" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#18E0FF"/>
+                                <stop offset="100%" stop-color="#3B7BFF"/>
                             </linearGradient>
                         </defs>
-                        <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                        <!-- Geometric Continuous Rounded N Monogram -->
+                        <path d="M9.5 27.5V10.8C9.5 9.1 11.6 8.3 12.7 9.6L23.3 26.4C24.4 27.7 26.5 26.9 26.5 25.2V8.5" stroke="url(#nexora-grad-footer)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
-                <span class="font-display font-bold text-base text-nexoraDark">Nexora</span>
-            </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-brand font-extrabold text-sm tracking-[0.06em] text-[#0D111A]">NEXORA</span>
+                    <span class="font-brand font-semibold text-[8px] tracking-[0.24em] text-gray-500 mt-0.5">SYSTEMS</span>
+                </div>
+            </a>
 
             <p class="text-xs sm:text-sm text-gray-500 text-center">
-                &copy; <span id="current-year">2026</span> Nexora. Todos los derechos reservados. Sistemas inteligentes de atención y captación de clientes.
+                &copy; <span id="current-year">2026</span> Nexora Systems. Todos los derechos reservados. Sistemas inteligentes de atención y captación de clientes.
             </p>
 
             <div class="flex items-center gap-5 text-xs sm:text-sm text-gray-500">
@@ -633,127 +658,76 @@
         <!-- Chat Window -->
         <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[380px] max-w-[380px] bg-white rounded-2xl border border-gray-200 shadow-float overflow-hidden flex flex-col transition-all duration-300" style="max-height: 540px;">
             <!-- Chat Header -->
-            <div class="bg-nexoraDark text-white px-4 py-3.5 flex items-center justify-between">
+            <div class="bg-[#0D111A] text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
                 <div class="flex items-center gap-3">
-                    <!-- Avatar con monograma @nexora_minimal_n -->
-                    <div class="relative w-9 h-9 rounded-xl bg-white/5 ring-1 ring-white/15 flex items-center justify-center">
-                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <div class="relative w-9 h-9 rounded-xl bg-[#0D111A] border border-white/15 flex items-center justify-center shadow-inner shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <defs>
-                                <linearGradient id="nexoraGradChat" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#18E0FF" />
-                                    <stop offset="100%" stop-color="#3B7BFF" />
+                                <linearGradient id="nexora-grad-chat" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#18E0FF"/>
+                                    <stop offset="100%" stop-color="#3B7BFF"/>
                                 </linearGradient>
                             </defs>
-                            <path d="M7.5 24.5V9.5C7.5 7.8 9.6 7 10.7 8.3L21.3 20.5C22.4 21.8 24.5 21 24.5 19.3V7.5" stroke="url(#nexoraGradChat)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M11.5 24.5V14.2L20.5 24.2C21.6 25.4 24.5 24.6 24.5 22.8V12.5" stroke="url(#nexoraGradChat)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                            <!-- Geometric Continuous Rounded N Monogram -->
+                            <path d="M9.5 27.5V10.8C9.5 9.1 11.6 8.3 12.7 9.6L23.3 26.4C24.4 27.7 26.5 26.9 26.5 25.2V8.5" stroke="url(#nexora-grad-chat)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-nexoraCyan border-2 border-nexoraDark"></span>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0D111A]"></span>
                     </div>
                     <div>
-                        <h4 class="font-display font-bold text-sm leading-tight">Asistente Nexora</h4>
-                        <p class="text-[11px] text-gray-300">Demo interactiva en línea</p>
+                        <h4 class="font-brand font-bold text-sm tracking-wide leading-tight">Asistente Nexora</h4>
+                        <p class="text-[11px] text-gray-400">Demo interactiva en línea</p>
                     </div>
                 </div>
                 <button id="close-chat-btn" type="button" aria-label="Cerrar chat" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
+            // 3. Smart Quote Form Handling with Web3Forms Integration
+            // =========================================================================
+            // INSTRUCCIÓN PARA ACTIVAR EL ENVÍO REAL A TU CORREO:
+            // 1. Entra a https://web3forms.com/ y escribe tu correo para obtener tu Access Key gratuita.
+            // 2. Reemplaza 'PEGA_AQUI_TU_ACCESS_KEY' abajo por la clave que recibiste en tu correo.
+            // =========================================================================
+            var WEB3FORMS_ACCESS_KEY = '44a4d5be-a646-4e34-a7f2-837e894d52d6';
 
-            <!-- Messages Container -->
-            <div id="chat-messages" class="chat-scroll p-4 space-y-3.5 overflow-y-auto bg-[#FAFAFA] flex-1" style="height: 310px;">
-                <!-- Initial greeting injected via JS -->
-            </div>
-
-            <!-- Quick Reply Pills -->
-            <div id="quick-replies" class="px-3.5 py-2.5 bg-white border-t border-gray-100 flex flex-wrap gap-1.5">
-                <button type="button" data-query="Ver servicios" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
-                    Ver servicios
-                </button>
-                <button type="button" data-query="Precios y cotización" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
-                    Precios y cotización
-                </button>
-                <button type="button" data-query="Agendar demo" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
-                    Agendar demo
-                </button>
-                <button type="button" data-query="Casos de uso por negocio" class="quick-reply-btn px-2.5 py-1 rounded-full text-xs font-medium bg-indigoDeep-50 text-indigoDeep-700 hover:bg-indigoDeep-100 transition-colors">
-                    Casos de uso por negocio
-                </button>
-            </div>
-
-            <!-- Chat Input Form -->
-            <form id="chat-form" class="p-3 bg-white border-t border-gray-200/80 flex items-center gap-2">
-                <input type="text" id="chat-input" autocomplete="off" placeholder="Escribe tu pregunta (ej. dentistas, citas...)"
-                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 text-sm text-carbon-900 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigoDeep-500 transition-all">
-                <button type="submit" aria-label="Enviar mensaje" class="p-2.5 rounded-xl bg-carbon-900 text-white hover:bg-indigoDeep-700 transition-colors shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                    </svg>
-                </button>
-            </form>
-        </div>
-
-        <!-- Floating Chat Trigger Button -->
-        <button id="chat-toggle-btn" type="button" aria-label="Abrir asistente virtual Nexora"
-            class="group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-carbon-900 hover:bg-indigoDeep-700 text-white shadow-float transition-all duration-300">
-            <span class="hidden sm:inline text-xs font-semibold tracking-wide pl-1">¿Dudas? Prueba Nexora</span>
-            <div class="w-6 h-6 flex items-center justify-center">
-                <svg id="chat-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                </svg>
-                <svg id="chat-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </div>
-        </button>
-    </div>
-
-    <!-- ==================== INTERACTIVITY SCRIPT ==================== -->
-    <script>
-        (function () {
-            'use strict';
-
-            // 1. Set Current Year in Footer
-            var yearEl = document.getElementById('current-year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
-
-            // 2. Mobile Menu Toggle
-            var mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            var mobileMenu = document.getElementById('mobile-menu');
-            var mobileLinks = document.querySelectorAll('.mobile-link');
-
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', function () {
-                    mobileMenu.classList.toggle('hidden');
-                });
-
-                mobileLinks.forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        mobileMenu.classList.add('hidden');
-                    });
-                });
-            }
-
-            // 3. Smart Quote Form Handling (No alert(), smooth UI feedback)
             var quoteForm = document.getElementById('quote-form');
             var quoteConfirmation = document.getElementById('quote-confirmation');
             var confirmationDetails = document.getElementById('confirmation-details');
             var resetQuoteBtn = document.getElementById('reset-quote-btn');
+            var quoteError = document.getElementById('quote-error');
+            var quoteErrorText = document.getElementById('quote-error-text');
+            var quoteSubmitBtn = document.getElementById('quote-submit-btn');
+            var quoteSubmitText = document.getElementById('quote-submit-text');
+            var quoteSubmitArrow = document.getElementById('quote-submit-arrow');
+            var quoteSubmitSpinner = document.getElementById('quote-submit-spinner');
+
+            function setFormLoadingState(isLoading) {
+                if (!quoteSubmitBtn) return;
+                quoteSubmitBtn.disabled = isLoading;
+                if (isLoading) {
+                    quoteSubmitText.textContent = 'Enviando solicitud...';
+                    quoteSubmitArrow.classList.add('hidden');
+                    quoteSubmitSpinner.classList.remove('hidden');
+                } else {
+                    quoteSubmitText.textContent = 'Recibir mi cotización personalizada';
+                    quoteSubmitArrow.classList.remove('hidden');
+                    quoteSubmitSpinner.classList.add('hidden');
+                }
+            }
 
             if (quoteForm) {
-                quoteForm.addEventListener('submit', function (e) {
+                quoteForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
+
+                    if (quoteError) {
+                        quoteError.classList.add('hidden');
+                    }
 
                     var name = document.getElementById('client-name').value.trim();
                     var business = document.getElementById('business-name').value.trim();
                     var contact = document.getElementById('client-contact').value.trim();
                     var sector = document.getElementById('business-type').value;
+                    var message = document.getElementById('client-message').value.trim();
 
                     var checkedServices = [];
-                    var checkboxes = quoteForm.querySelectorAll('input[name="services"]:checked');
+                    var checkboxes = quoteForm.querySelectorAll('input[name="Sistema_Interes"]:checked');
                     checkboxes.forEach(function (cb) {
                         checkedServices.push(cb.value);
                     });
@@ -762,16 +736,66 @@
                         ? ' para los módulos de ' + checkedServices.join(', ')
                         : '';
 
-                    confirmationDetails.textContent = 'Gracias, ' + name + '. Hemos registrado la solicitud para "' + business + '" (' + sector + ')' + servicesSummary + '. Un especialista de Nexora te contactará vía ' + contact + ' en breve.';
+                    setFormLoadingState(true);
 
-                    quoteForm.classList.add('hidden');
-                    quoteConfirmation.classList.remove('hidden');
+                    // Si aún no has puesto tu Access Key real, muestra vista previa funcional sin dar error de API
+                    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'PEGA_AQUI_TU_ACCESS_KEY') {
+                        setTimeout(function () {
+                            setFormLoadingState(false);
+                            confirmationDetails.textContent = 'Gracias, ' + name + '. Hemos registrado la solicitud para "' + business + '" (' + sector + ')' + servicesSummary + '. Un especialista de Nexora te contactará vía ' + contact + ' en breve.';
+                            quoteForm.classList.add('hidden');
+                            quoteConfirmation.classList.remove('hidden');
+                        }, 600);
+                        return;
+                    }
+
+                    // Preparar datos limpios para envío real por correo vía Web3Forms
+                    var payload = {
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        subject: 'Nueva cotización Nexora: ' + business + ' (' + sector + ')',
+                        from_name: 'Sitio Web Nexora',
+                        Nombre: name,
+                        Negocio: business,
+                        Giro_Comercial: sector,
+                        WhatsApp_o_Correo: contact,
+                        Sistemas_Interes: checkedServices.length > 0 ? checkedServices.join(', ') : 'No especificado',
+                        Mensaje: message || 'Sin comentarios adicionales'
+                    };
+
+                    try {
+                        var response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        });
+
+                        var result = await response.json();
+
+                        if (response.ok && result.success) {
+                            confirmationDetails.textContent = 'Gracias, ' + name + '. Hemos enviado la solicitud de "' + business + '" (' + sector + ')' + servicesSummary + '. Un especialista de Nexora te contactará vía ' + contact + ' en menos de 24 horas.';
+                            quoteForm.classList.add('hidden');
+                            quoteConfirmation.classList.remove('hidden');
+                        } else {
+                            throw new Error(result.message || 'No se pudo procesar el envío en este momento.');
+                        }
+                    } catch (err) {
+                        if (quoteError && quoteErrorText) {
+                            quoteErrorText.textContent = 'No pudimos enviar tu solicitud (' + err.message + '). Verifica tu conexión e inténtalo de nuevo.';
+                            quoteError.classList.remove('hidden');
+                        }
+                    } finally {
+                        setFormLoadingState(false);
+                    }
                 });
             }
 
             if (resetQuoteBtn) {
                 resetQuoteBtn.addEventListener('click', function () {
                     quoteForm.reset();
+                    if (quoteError) quoteError.classList.add('hidden');
                     quoteConfirmation.classList.add('hidden');
                     quoteForm.classList.remove('hidden');
                 });
